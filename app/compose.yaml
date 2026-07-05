@@ -1,0 +1,18 @@
+include:
+  - ./proxy.yaml
+
+services:
+  web:
+    container_name: mia-project-app
+    image: cr.yandex/${REGISTRY_ID}/mia-project-app:1
+    expose:
+      - 5000
+    environment:
+      - DB_HOST=${MYSQL_HOST}
+      - DB_USER=${MYSQL_USER}
+      - DB_PASSWORD=${MYSQL_PASSWORD}
+      - DB_NAME=${MYSQL_DATABASE}
+    networks:
+      backend:
+        ipv4_address: 172.20.0.5
+    restart: on-failure
